@@ -1,0 +1,84 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <div th:fragment="shopHeader(breadcrumbLabel, keyword, showSearch)">
+      <div class="store-topline">
+        <span>Welcome to ShopPro online eCommerce store.</span>
+        <span class="social-mini">
+          <span>Follow us:</span>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-facebook"></i>
+          <i class="fab fa-instagram"></i>
+        </span>
+      </div>
+
+      <div class="store-main-header">
+        <a th:href="@{/shop}" class="store-brand">SHOPPRO</a>
+
+        <form
+          th:if="${showSearch}"
+          th:action="@{/shop}"
+          method="get"
+          class="store-search"
+        >
+          <input
+            type="text"
+            name="keyword"
+            th:value="${keyword}"
+            placeholder="Search for anything..."
+          />
+          <button type="submit"><i class="fas fa-magnifying-glass"></i></button>
+        </form>
+
+        <div th:if="${!showSearch}" class="store-search"></div>
+
+        <div class="store-icons">
+          <a th:href="@{/cart}" style="color: #ffffff; position: relative"
+            ><i class="fas fa-cart-shopping"></i
+            ><span
+              th:if="${cartCount != null && cartCount > 0}"
+              th:text="${cartCount}"
+              style="
+                position: absolute;
+                top: -9px;
+                right: -10px;
+                min-width: 18px;
+                height: 18px;
+                padding: 0 4px;
+                border-radius: 999px;
+                background: #f1842f;
+                color: #ffffff;
+                font-size: 0.72rem;
+                line-height: 18px;
+                text-align: center;
+                font-weight: 700;
+              "
+              >0</span
+            ></a
+          >
+          <a th:href="@{/shop}" style="color: #ffffff"
+            ><i class="far fa-heart"></i
+          ></a>
+          <a th:href="@{/auth/logout}" style="color: #ffffff"
+            ><i class="far fa-user"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="store-menu">
+        <div class="menu-left">
+          <span><i class="fas fa-list"></i> All Category</span>
+          <span><i class="fas fa-location-dot"></i> Track Order</span>
+          <span><i class="fas fa-headphones"></i> Customer Support</span>
+          <span><i class="fas fa-circle-info"></i> Need Help</span>
+        </div>
+        <span><i class="fas fa-phone"></i> +84-0123-456-789</span>
+      </div>
+
+      <div class="store-breadcrumb">
+        <i class="fas fa-house"></i> Home &nbsp;&gt;&nbsp; Shop &nbsp;&gt;&nbsp;
+        <span th:text="${breadcrumbLabel}">Shop Grid</span>
+      </div>
+    </div>
+  </body>
+</html>

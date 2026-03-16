@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
@@ -24,182 +24,176 @@
     />
     <link th:href="@{/css/style.css}" rel="stylesheet" />
   </head>
-  <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-premium">
-      <div class="container">
-        <a class="navbar-brand" th:href="@{/}">
-          <i class="fas fa-store"></i> ShopPro
-        </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link active" th:href="@{/}">
-                <i class="fas fa-home me-1"></i> Trang chủ
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" th:href="@{/products}">
-                <i class="fas fa-box me-1"></i> Sản phẩm
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" th:href="@{/categories}">
-                <i class="fas fa-layer-group me-1"></i> Danh mục
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+  <body class="home-page admin-body">
+    <div th:replace="~{fragments/header :: appHeader(activePage='home')}"></div>
 
-    <!-- Hero Section -->
-    <section class="page-hero text-center">
-      <div class="container position-relative" style="z-index: 1">
-        <div class="animate-fade-in-up">
-          <span
-            class="badge-premium badge-category mb-3"
-            style="
-              background: rgba(255, 255, 255, 0.15);
-              color: white;
-              border-color: rgba(255, 255, 255, 0.2);
-            "
-          >
-            <i class="fas fa-sparkles me-1"></i> Nền tảng quản lý bán hàng
-          </span>
-          <h1>
-            Chào mừng đến với
-            <span class="text-gradient" style="-webkit-text-fill-color: #a78bfa"
-              >ShopPro</span
-            >
-          </h1>
-          <p>
-            Khám phá các sản phẩm chất lượng cao với giá cả tốt nhất. Quản lý
-            sản phẩm và người dùng một cách dễ dàng.
-          </p>
-          <a th:href="@{/products}" class="btn-hero">
-            <i class="fas fa-arrow-right me-2"></i> Xem sản phẩm
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Links -->
-    <section class="content-wrapper">
-      <div
-        class="container"
-        style="margin-top: -40px; position: relative; z-index: 2"
-      >
-        <div class="row animate-stagger">
-          <div class="col-md-6 mb-4">
-            <div class="quick-link-card products">
-              <div class="icon-wrapper">
-                <i class="fas fa-boxes-stacked"></i>
+    <main class="content-wrapper admin-dashboard">
+      <div class="container-fluid">
+        <div class="row g-3 mb-4 animate-stagger">
+          <div class="col-lg-4">
+            <article class="admin-stat-card admin-stat-highlight">
+              <div class="admin-stat-icon">
+                <i class="fas fa-file-lines"></i>
               </div>
-              <h3>Quản lý Sản phẩm</h3>
-              <p>
-                Xem, thêm, sửa và xóa sản phẩm trong hệ thống một cách nhanh
-                chóng
+              <div class="admin-stat-content">
+                <p>Applications</p>
+                <h3 th:text="${totalProducts}">0</h3>
+              </div>
+              <a th:href="@{/products}" class="admin-card-link"
+                >See details <i class="fas fa-arrow-right"></i
+              ></a>
+            </article>
+          </div>
+          <div class="col-lg-4">
+            <article class="admin-stat-card">
+              <div class="admin-stat-icon alt">
+                <i class="fas fa-layer-group"></i>
+              </div>
+              <div class="admin-stat-content">
+                <p>Categories</p>
+                <h3 th:text="${totalCategories}">0</h3>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4">
+            <article class="admin-stat-card">
+              <div class="admin-stat-icon mint">
+                <i class="fas fa-sack-dollar"></i>
+              </div>
+              <div class="admin-stat-content">
+                <p>Total Value</p>
+                <h3
+                  th:text="${#numbers.formatDecimal(inventoryValue, 0, 'COMMA', 0, 'POINT') + ' đ'}"
+                >
+                  0 đ
+                </h3>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-xl-8">
+            <section class="admin-panel-box mb-4 animate-fade-in-up">
+              <h2 class="admin-box-title">Top Hiring Sources</h2>
+              <div
+                class="admin-bars"
+                th:if="${topSources != null && !topSources.isEmpty()}"
+              >
+                <div class="admin-bar-item" th:each="entry : ${topSources}">
+                  <div class="admin-bar-wrap">
+                    <div
+                      class="admin-bar"
+                      th:style="'height:' + ${20 + entry.value * 24} + 'px'"
+                    ></div>
+                  </div>
+                  <span th:text="${entry.key}">Source</span>
+                </div>
+              </div>
+              <p
+                class="admin-empty-note"
+                th:if="${topSources == null || topSources.isEmpty()}"
+              >
+                Chưa có dữ liệu danh mục để hiển thị biểu đồ.
               </p>
-              <a th:href="@{/products}" class="btn-premium btn-primary-premium">
-                <i class="fas fa-arrow-right"></i> Đi đến
-              </a>
-            </div>
-          </div>
-          <div class="col-md-6 mb-4">
-            <div class="quick-link-card users">
-              <div class="icon-wrapper">
-                <i class="fas fa-user-group"></i>
+            </section>
+
+            <section class="admin-panel-box animate-fade-in-up">
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <h2 class="admin-box-title mb-0">Current Jobs Open</h2>
+                <a th:href="@{/products}" class="admin-card-link">Open all</a>
               </div>
-              <h3>Quản lý Người dùng</h3>
-              <p>
-                Quản lý thông tin người dùng, thêm mới và chỉnh sửa hồ sơ dễ
-                dàng
+              <div
+                class="table-responsive"
+                th:if="${latestProducts != null && !latestProducts.isEmpty()}"
+              >
+                <table class="table admin-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Job Title</th>
+                      <th>Applications</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr th:each="product : ${latestProducts}">
+                      <td th:text="${product.name}">Product</td>
+                      <td
+                        th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT') + ' đ'}"
+                      >
+                        0 đ
+                      </td>
+                      <td
+                        th:text="${product.id != null ? 'ID #' + product.id : 'N/A'}"
+                      >
+                        N/A
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p
+                class="admin-empty-note"
+                th:if="${latestProducts == null || latestProducts.isEmpty()}"
+              >
+                Chưa có sản phẩm nào trong hệ thống.
               </p>
-              <a th:href="@{/users}" class="btn-premium btn-accent-premium">
-                <i class="fas fa-arrow-right"></i> Đi đến
-              </a>
-            </div>
+            </section>
           </div>
-        </div>
 
-        <!-- Stats Section -->
-        <div class="row mt-2 animate-stagger">
-          <div class="col-md-4 mb-4">
-            <div class="stat-card info">
-              <div class="stat-icon">
-                <i class="fas fa-shield-halved"></i>
+          <div class="col-xl-4">
+            <section class="admin-panel-box mb-4 animate-fade-in-up">
+              <h2 class="admin-box-title">November, 2026</h2>
+              <div class="admin-weekdays">
+                <span>S</span><span>M</span><span>T</span><span>W</span
+                ><span>T</span><span>F</span><span>S</span>
               </div>
-              <div class="stat-label">Bảo Mật</div>
-              <div
-                class="stat-number"
-                style="font-size: 1.2rem; margin-top: 0.25rem"
-              >
-                An toàn & Tin cậy
+              <div class="admin-calendar-grid">
+                <span></span><span></span><span>1</span><span>2</span
+                ><span>3</span><span>4</span><span>5</span> <span>6</span
+                ><span>7</span><span>8</span><span>9</span
+                ><span class="active-day">10</span><span>11</span
+                ><span>12</span> <span>13</span><span>14</span><span>15</span
+                ><span>16</span><span>17</span><span>18</span><span>19</span>
+                <span>20</span><span>21</span><span>22</span><span>23</span
+                ><span>24</span><span>25</span><span>26</span> <span>27</span
+                ><span>28</span><span>29</span><span>30</span><span></span
+                ><span></span><span></span>
               </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-4">
-            <div class="stat-card info">
-              <div class="stat-icon">
-                <i class="fas fa-bolt"></i>
+            </section>
+
+            <section class="admin-panel-box animate-fade-in-up">
+              <h2 class="admin-box-title">Upcoming Interviews</h2>
+              <div class="admin-interview-item">
+                <div class="admin-mini-avatar">S</div>
+                <div>
+                  <h6>Simmons</h6>
+                  <p>UI/UX Designer · 10:00 - 12:45</p>
+                </div>
               </div>
-              <div class="stat-label">Hiệu Suất</div>
-              <div
-                class="stat-number"
-                style="font-size: 1.2rem; margin-top: 0.25rem"
-              >
-                Nhanh & Mượt mà
+              <div class="admin-interview-item">
+                <div class="admin-mini-avatar">J</div>
+                <div>
+                  <h6>Jenny Wilson</h6>
+                  <p>Angular Developer · 10:00 - 12:45</p>
+                </div>
               </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-4">
-            <div class="stat-card info">
-              <div class="stat-icon">
-                <i class="fas fa-mobile-screen"></i>
+              <div class="admin-interview-item">
+                <div class="admin-mini-avatar">D</div>
+                <div>
+                  <h6>Devon Lane</h6>
+                  <p>Web Designer · 10:00 - 12:45</p>
+                </div>
               </div>
-              <div class="stat-label">Responsive</div>
-              <div
-                class="stat-number"
-                style="font-size: 1.2rem; margin-top: 0.25rem"
-              >
-                Mọi thiết bị
-              </div>
-            </div>
+            </section>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer-premium">
-      <div class="container">
-        <div class="footer-content">
-          <div>
-            <span class="footer-brand"
-              ><i class="fas fa-store me-1"></i> ShopPro</span
-            >
-            <p class="footer-copy mt-2">
-              &copy; 2026 Web bán hàng. Phạm Huỳnh Tài - 2280602817.
-            </p>
-          </div>
-          <ul class="footer-links">
-            <li><a th:href="@{/}">Trang chủ</a></li>
-            <li><a th:href="@{/products}">Sản phẩm</a></li>
-            <li><a th:href="@{/users}">Người dùng</a></li>
-          </ul>
-        </div>
-      </div>
-    </footer>
+    </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/theme-toggle.js}"></script>
   </body>
 </html>

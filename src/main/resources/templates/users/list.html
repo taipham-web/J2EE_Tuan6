@@ -3,108 +3,122 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Danh sách người dùng - Quản lý người dùng hệ thống" />
+    <meta
+      name="description"
+      content="Danh sách người dùng - Quản lý người dùng hệ thống"
+    />
     <title>Danh sách người dùng - ShopPro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
     <link th:href="@{/css/style.css}" rel="stylesheet" />
   </head>
-  <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-premium">
-      <div class="container">
-        <a class="navbar-brand" th:href="@{/}">
-          <i class="fas fa-store"></i> ShopPro
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link" th:href="@{/}">
-                <i class="fas fa-home me-1"></i> Trang chủ
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" th:href="@{/products}">
-                <i class="fas fa-box me-1"></i> Sản phẩm
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" th:href="@{/users}">
-                <i class="fas fa-users me-1"></i> Người dùng
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+  <body class="admin-body">
+    <div
+      th:replace="~{fragments/header :: appHeader(activePage='users')}"
+    ></div>
 
     <div class="content-wrapper">
       <div class="container">
         <!-- Section Header -->
-        <div class="section-header d-flex justify-content-between align-items-center">
+        <div
+          class="section-header d-flex justify-content-between align-items-center"
+        >
           <h2>
             <i class="fas fa-user-group"></i>
             Danh sách người dùng
           </h2>
-          <a th:href="@{/users/new}" class="btn-premium btn-accent-premium" id="btn-add-user">
+          <a
+            th:href="@{/users/new}"
+            class="btn-premium btn-accent-premium"
+            id="btn-add-user"
+          >
             <i class="fas fa-user-plus"></i> Thêm người dùng
           </a>
         </div>
 
         <!-- Users Table -->
-        <div class="table-premium animate-fade-in" th:if="${users != null && !users.isEmpty()}">
+        <div
+          class="table-premium animate-fade-in"
+          th:if="${users != null && !users.isEmpty()}"
+        >
           <div class="table-responsive">
-            <table class="table" id="users-table">
+            <table class="table admin-table" id="users-table">
               <thead>
                 <tr>
-                  <th style="width: 80px;">ID</th>
+                  <th style="width: 80px">ID</th>
                   <th>Họ và tên</th>
                   <th>Email</th>
-                  <th style="width: 150px;" class="text-center">Thao tác</th>
+                  <th style="width: 150px" class="text-center">Thao tác</th>
                 </tr>
               </thead>
               <tbody>
                 <tr th:each="user : ${users}">
                   <td>
-                    <span style="font-weight: 600; color: var(--neutral-500); font-size: 0.85rem;"
-                      th:text="'#' + ${user.id}">
+                    <span
+                      style="
+                        font-weight: 600;
+                        color: var(--neutral-500);
+                        font-size: 0.85rem;
+                      "
+                      th:text="'#' + ${user.id}"
+                    >
                       #1
                     </span>
                   </td>
-                  <td>
-                    <div class="d-flex align-items-center">
-                      <div class="avatar avatar-sm avatar-gradient me-3">
-                        <span th:text="${#strings.toUpperCase(#strings.substring(user.fullName, 0, 1))}">A</span>
-                      </div>
-                      <div>
-                        <div style="font-weight: 600;" th:text="${user.fullName}">User Name</div>
-                      </div>
-                    </div>
+                  <td style="font-weight: 600" th:text="${user.fullName}">
+                    User Name
                   </td>
                   <td>
-                    <a th:href="'mailto:' + ${user.email}"
+                    <a
+                      th:href="'mailto:' + ${user.email}"
                       th:text="${user.email}"
-                      style="color: var(--primary-500); font-weight: 500; font-size: 0.9rem;">
+                      style="
+                        color: var(--primary-500);
+                        font-weight: 500;
+                        font-size: 0.9rem;
+                      "
+                    >
                       email@example.com
                     </a>
                   </td>
                   <td class="text-center">
                     <div class="d-flex gap-1 justify-content-center">
-                      <a th:href="@{/users/{id}(id=${user.id})}" class="action-btn view" title="Xem chi tiết">
+                      <a
+                        th:href="@{/users/{id}(id=${user.id})}"
+                        class="action-btn view"
+                        title="Xem chi tiết"
+                      >
                         <i class="fas fa-eye"></i>
                       </a>
-                      <a th:href="@{/users/edit/{id}(id=${user.id})}" class="action-btn edit" title="Chỉnh sửa">
+                      <a
+                        th:href="@{/users/edit/{id}(id=${user.id})}"
+                        class="action-btn edit"
+                        title="Chỉnh sửa"
+                      >
                         <i class="fas fa-pen"></i>
                       </a>
-                      <a th:href="@{/users/delete/{id}(id=${user.id})}" class="action-btn delete"
-                        onclick="return confirm('Bạn có chắc muốn xóa người dùng này?');"
-                        title="Xóa">
+                      <a
+                        th:href="@{/users/delete/{id}(id=${user.id})}"
+                        class="action-btn delete"
+                        onclick="
+                          return confirm(
+                            'Bạn có chắc muốn xóa người dùng này?',
+                          );
+                        "
+                        title="Xóa"
+                      >
                         <i class="fas fa-trash"></i>
                       </a>
                     </div>
@@ -116,19 +130,28 @@
         </div>
 
         <!-- Empty State -->
-        <div class="empty-state animate-fade-in" th:if="${users == null || users.isEmpty()}">
+        <div
+          class="empty-state animate-fade-in"
+          th:if="${users == null || users.isEmpty()}"
+        >
           <div class="empty-icon">
             <i class="fas fa-users-slash"></i>
           </div>
           <h4>Chưa có người dùng nào</h4>
           <p>Hãy bắt đầu bằng cách thêm người dùng đầu tiên</p>
-          <a th:href="@{/users/new}" class="btn-premium btn-accent-premium mt-3">
+          <a
+            th:href="@{/users/new}"
+            class="btn-premium btn-accent-premium mt-3"
+          >
             <i class="fas fa-user-plus"></i> Thêm người dùng đầu tiên
           </a>
         </div>
 
         <!-- Statistics -->
-        <div class="row mt-4 animate-stagger" th:if="${users != null && !users.isEmpty()}">
+        <div
+          class="row mt-4 animate-stagger"
+          th:if="${users != null && !users.isEmpty()}"
+        >
           <div class="col-md-4">
             <div class="stat-card info">
               <div class="stat-icon">
@@ -147,8 +170,12 @@
       <div class="container">
         <div class="footer-content">
           <div>
-            <span class="footer-brand"><i class="fas fa-store me-1"></i> ShopPro</span>
-            <p class="footer-copy mt-2">&copy; 2026 ShopPro. All rights reserved.</p>
+            <span class="footer-brand"
+              ><i class="fas fa-store me-1"></i> ShopPro</span
+            >
+            <p class="footer-copy mt-2">
+              &copy; 2026 ShopPro. All rights reserved.
+            </p>
           </div>
           <ul class="footer-links">
             <li><a th:href="@{/}">Trang chủ</a></li>
@@ -159,6 +186,7 @@
       </div>
     </footer>
 
+    <script th:src="@{/js/theme-toggle.js}"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

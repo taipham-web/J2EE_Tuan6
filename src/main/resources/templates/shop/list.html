@@ -1,0 +1,878 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mua sam - ShopPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --shop-blue: #1b6ca8;
+        --shop-blue-dark: #165e93;
+        --shop-accent: #fa8232;
+        --shop-text: #1f2a37;
+        --shop-muted: #6b7280;
+        --shop-border: #e4e7ec;
+        --shop-bg: #f5f7fa;
+      }
+
+      body {
+        background: linear-gradient(180deg, #f2f6fb 0%, #eef3f8 100%);
+        color: var(--shop-text);
+      }
+
+      .store-wrap {
+        background: #ffffff;
+        border: 1px solid #d8dde6;
+        border-radius: 14px;
+        overflow: hidden;
+        margin: 22px auto;
+        max-width: 1280px;
+        box-shadow: 0 18px 50px rgba(27, 45, 74, 0.08);
+      }
+
+      .store-topline {
+        background: var(--shop-blue-dark);
+        color: #ecf4ff;
+        font-size: 0.78rem;
+        padding: 10px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .social-mini {
+        display: inline-flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .store-main-header {
+        background: var(--shop-blue);
+        padding: 16px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .store-brand {
+        color: #ffffff;
+        text-decoration: none;
+        font-family: "Sora", sans-serif;
+        font-size: 1.85rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+      }
+
+      .store-search {
+        flex: 1;
+        max-width: 540px;
+        position: relative;
+      }
+
+      .store-search input {
+        border-radius: 4px;
+        border: none;
+        padding: 12px 42px 12px 16px;
+        width: 100%;
+      }
+
+      .store-search button {
+        position: absolute;
+        top: 0;
+        right: 0;
+        border: 0;
+        background: transparent;
+        height: 100%;
+        width: 42px;
+        color: #63748a;
+      }
+
+      .store-icons {
+        color: #ffffff;
+        display: inline-flex;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .store-menu {
+        background: #ffffff;
+        border-bottom: 1px solid #eef0f3;
+        padding: 10px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--shop-muted);
+        font-size: 0.86rem;
+      }
+
+      .menu-left {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .store-breadcrumb {
+        background: var(--shop-bg);
+        border-bottom: 1px solid #ebedf1;
+        padding: 16px 28px;
+        color: #8190a5;
+        font-size: 0.85rem;
+      }
+
+      .store-content {
+        padding: 24px 28px 32px;
+      }
+
+      .side-card {
+        border-bottom: 1px solid #edf0f5;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+      }
+
+      .side-title {
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 14px;
+      }
+
+      .price-filter {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .price-slider-wrap {
+        --thumb-size: 18px;
+        --thumb-half: 9px;
+        position: relative;
+        height: 26px;
+      }
+
+      .price-track {
+        position: absolute;
+        left: var(--thumb-half);
+        right: var(--thumb-half);
+        top: 12px;
+        height: 4px;
+        border-radius: 999px;
+        background: #e3e7ed;
+      }
+
+      .price-track-active {
+        position: absolute;
+        left: var(--thumb-half);
+        top: 12px;
+        height: 4px;
+        border-radius: 999px;
+        background: #f1842f;
+      }
+
+      .price-range {
+        position: absolute;
+        left: var(--thumb-half);
+        top: 12px;
+        height: 4px;
+        width: calc(100% - var(--thumb-size));
+        pointer-events: none;
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+      }
+
+      .price-range::-webkit-slider-runnable-track {
+        height: 4px;
+        background: transparent;
+      }
+
+      .price-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border: 2px solid #f1842f;
+        border-radius: 50%;
+        background: #ffffff;
+        margin-top: -7px;
+        pointer-events: auto;
+        cursor: pointer;
+      }
+
+      .price-range::-moz-range-track {
+        height: 4px;
+        background: transparent;
+      }
+
+      .price-range::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border: 2px solid #f1842f;
+        border-radius: 50%;
+        background: #ffffff;
+        transform: translateY(-7px);
+        pointer-events: auto;
+        cursor: pointer;
+      }
+
+      .price-inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .price-inputs input {
+        font-size: 0.86rem;
+      }
+
+      .price-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.86rem;
+        color: #4b5563;
+      }
+
+      .price-option input[type="radio"] {
+        width: 15px;
+        height: 15px;
+      }
+
+      .category-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #64748b;
+        text-decoration: none;
+        margin-bottom: 8px;
+        font-size: 0.88rem;
+      }
+
+      .category-link.active,
+      .category-link:hover {
+        color: #101828;
+        font-weight: 600;
+      }
+
+      .content-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .content-controls .search-mini {
+        max-width: 360px;
+        width: 100%;
+      }
+
+      .result-chip {
+        background: #f5f7fb;
+        border: 1px solid #e5e9f0;
+        border-radius: 5px;
+        padding: 10px 12px;
+        font-size: 0.88rem;
+        margin-bottom: 14px;
+        color: #5f6d82;
+      }
+
+      .shop-card {
+        border: 1px solid var(--shop-border);
+        border-radius: 4px;
+        background: #ffffff;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: box-shadow 0.2s ease;
+        padding: 10px;
+      }
+
+      .shop-card:hover {
+        box-shadow: 0 10px 28px rgba(29, 52, 84, 0.12);
+      }
+
+      .shop-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 3px;
+        transition: transform 0.28s ease;
+      }
+
+      .shop-media {
+        position: relative;
+        border-radius: 3px;
+        overflow: hidden;
+        background: #f2f5f9;
+      }
+
+      .shop-actions {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: all 0.25s ease;
+        pointer-events: none;
+      }
+
+      .shop-action-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 0;
+        background: #ffffff;
+        color: #111827;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        text-decoration: none;
+        box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18);
+        transition: all 0.2s ease;
+      }
+
+      .shop-action-btn:hover,
+      .shop-action-btn:focus-visible {
+        background: #f1842f;
+        color: #ffffff;
+        transform: translateY(-2px);
+      }
+
+      .shop-card:hover .shop-media img {
+        transform: scale(1.04);
+      }
+
+      .shop-card:hover .shop-actions {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .shop-card-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 4px 4px;
+      }
+
+      .product-title {
+        font-size: 0.84rem;
+        line-height: 1.4;
+        height: calc(0.84rem * 1.4 * 3);
+        display: -webkit-box;
+        line-clamp: 3;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        word-break: break-word;
+      }
+
+      .shop-price {
+        color: #2d8bdb;
+        font-size: 1rem;
+        font-weight: 800;
+      }
+
+      .rating {
+        color: #fa8232;
+        font-size: 0.78rem;
+      }
+
+      .badge-hot {
+        display: inline-block;
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 2;
+        background: #ee5858;
+        color: #fff;
+        padding: 2px 8px;
+        border-radius: 3px;
+        font-size: 0.67rem;
+        font-weight: 700;
+      }
+
+      @media (max-width: 992px) {
+        .store-main-header,
+        .store-topline,
+        .store-menu,
+        .store-breadcrumb,
+        .store-content {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+
+        .store-main-header {
+          flex-wrap: wrap;
+        }
+
+        .store-search {
+          order: 3;
+          max-width: none;
+          flex-basis: 100%;
+        }
+
+        .content-controls {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .content-controls .search-mini {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="store-wrap">
+      <div
+        th:replace="~{fragments/shop-header :: shopHeader('Shop Grid', ${keyword}, ${true})}"
+      ></div>
+
+      <div class="store-content">
+        <div class="row g-4">
+          <aside class="col-lg-3">
+            <div class="side-card">
+              <h4 class="side-title">CATEGORY</h4>
+              <a
+                th:href="@{/shop(keyword=${keyword},sort=${sort},minPrice=${minPrice},maxPrice=${maxPrice})}"
+                class="category-link"
+                th:classappend="${selectedCategoryId == null} ? ' active' : ''"
+              >
+                <i class="far fa-circle"></i> All Products
+              </a>
+              <a
+                th:each="category : ${categories}"
+                th:href="@{/shop(categoryId=${category.id},keyword=${keyword},sort=${sort},minPrice=${minPrice},maxPrice=${maxPrice})}"
+                class="category-link"
+                th:classappend="${selectedCategoryId != null && selectedCategoryId == category.id} ? ' active' : ''"
+              >
+                <i class="far fa-circle"></i>
+                <span th:text="${category.name}">Category name</span>
+              </a>
+            </div>
+            <div class="side-card">
+              <h4 class="side-title">PRICE RANGE</h4>
+              <form
+                th:action="@{/shop}"
+                method="get"
+                class="price-filter"
+                id="price-filter-form"
+              >
+                <input type="hidden" name="keyword" th:value="${keyword}" />
+                <input
+                  type="hidden"
+                  name="categoryId"
+                  th:value="${selectedCategoryId}"
+                />
+                <input type="hidden" name="sort" th:value="${sort}" />
+                <input type="hidden" name="size" th:value="${pageSize}" />
+                <div class="price-slider-wrap">
+                  <div class="price-track"></div>
+                  <div class="price-track-active" id="price-track-active"></div>
+                  <input
+                    type="range"
+                    class="price-range"
+                    id="min-range"
+                    th:min="${priceFloor}"
+                    th:max="${priceCeil}"
+                    step="1000"
+                    th:value="${effectiveMinPrice}"
+                  />
+                  <input
+                    type="range"
+                    class="price-range"
+                    id="max-range"
+                    th:min="${priceFloor}"
+                    th:max="${priceCeil}"
+                    step="1000"
+                    th:value="${effectiveMaxPrice}"
+                  />
+                </div>
+                <div class="price-inputs">
+                  <input
+                    type="number"
+                    th:min="${priceFloor}"
+                    th:max="${priceCeil}"
+                    step="1000"
+                    class="form-control form-control-sm"
+                    name="minPrice"
+                    id="input-min-price"
+                    th:value="${effectiveMinPrice}"
+                    placeholder="Min price"
+                  />
+                  <input
+                    type="number"
+                    th:min="${priceFloor}"
+                    th:max="${priceCeil}"
+                    step="1000"
+                    class="form-control form-control-sm"
+                    name="maxPrice"
+                    id="input-max-price"
+                    th:value="${effectiveMaxPrice}"
+                    placeholder="Max price"
+                  />
+                </div>
+
+                <label class="price-option">
+                  <input
+                    type="radio"
+                    name="pricePreset"
+                    data-min=""
+                    data-max=""
+                    th:checked="${minPrice == null and maxPrice == null}"
+                  />
+                  <span>All Price</span>
+                </label>
+                <label class="price-option">
+                  <input
+                    type="radio"
+                    name="pricePreset"
+                    data-min="0"
+                    data-max="20000000"
+                    th:checked="${minPrice != null and maxPrice != null and minPrice == T(java.math.BigDecimal).ZERO and maxPrice == T(java.math.BigDecimal).valueOf(20000000)}"
+                  />
+                  <span>Under 20,000,000 đ</span>
+                </label>
+                <label class="price-option">
+                  <input
+                    type="radio"
+                    name="pricePreset"
+                    data-min="25000000"
+                    data-max="100000000"
+                    th:checked="${minPrice != null and maxPrice != null and minPrice == T(java.math.BigDecimal).valueOf(25000000) and maxPrice == T(java.math.BigDecimal).valueOf(100000000)}"
+                  />
+                  <span>25,000,000 đ to 100,000,000 đ</span>
+                </label>
+                <label class="price-option">
+                  <input
+                    type="radio"
+                    name="pricePreset"
+                    data-min="100000000"
+                    data-max="300000000"
+                    th:checked="${minPrice != null and maxPrice != null and minPrice == T(java.math.BigDecimal).valueOf(100000000) and maxPrice == T(java.math.BigDecimal).valueOf(300000000)}"
+                  />
+                  <span>100,000,000 đ to 300,000,000 đ</span>
+                </label>
+                <label class="price-option">
+                  <input
+                    type="radio"
+                    name="pricePreset"
+                    data-min="300000000"
+                    data-max="500000000"
+                    th:checked="${minPrice != null and maxPrice != null and minPrice == T(java.math.BigDecimal).valueOf(300000000) and maxPrice == T(java.math.BigDecimal).valueOf(500000000)}"
+                  />
+                  <span>300,000,000 đ to 500,000,000 đ</span>
+                </label>
+
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-sm btn-outline-primary">
+                    Apply Price Filter
+                  </button>
+                </div>
+              </form>
+            </div>
+          </aside>
+
+          <section class="col-lg-9">
+            <form th:action="@{/shop}" method="get" class="content-controls">
+              <input
+                type="hidden"
+                name="categoryId"
+                th:value="${selectedCategoryId}"
+              />
+              <input type="hidden" name="minPrice" th:value="${minPrice}" />
+              <input type="hidden" name="maxPrice" th:value="${maxPrice}" />
+              <input type="hidden" name="size" th:value="${pageSize}" />
+              <div class="search-mini input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="keyword"
+                  th:value="${keyword}"
+                  placeholder="Search for anything..."
+                />
+                <button class="btn btn-outline-secondary" type="submit">
+                  <i class="fas fa-magnifying-glass"></i>
+                </button>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span style="font-size: 0.88rem; color: #5f6d82">Sort by:</span>
+                <select
+                  class="form-select"
+                  name="sort"
+                  onchange="this.form.submit()"
+                >
+                  <option value="popular" th:selected="${sort == 'popular'}">
+                    Most Popular
+                  </option>
+                  <option value="priceAsc" th:selected="${sort == 'priceAsc'}">
+                    Price Low to High
+                  </option>
+                  <option
+                    value="priceDesc"
+                    th:selected="${sort == 'priceDesc'}"
+                  >
+                    Price High to Low
+                  </option>
+                  <option value="name" th:selected="${sort == 'name'}">
+                    Name A-Z
+                  </option>
+                </select>
+              </div>
+            </form>
+
+            <div class="result-chip">
+              Active Filters:
+              <span
+                th:text="${selectedCategoryId != null ? 'Category selected' : 'All categories'}"
+              ></span>
+              <span class="mx-2">|</span>
+              <span
+                th:text="${(minPrice != null or maxPrice != null) ? 'Price filtered' : 'All prices'}"
+              ></span>
+              <span class="mx-2">|</span>
+              <strong th:text="${resultCount}">0</strong> Results found.
+            </div>
+
+            <div
+              class="row g-3"
+              th:if="${products != null && !products.isEmpty()}"
+            >
+              <div
+                class="col-6 col-md-4 col-xl-3"
+                th:each="product : ${products}"
+              >
+                <article class="shop-card">
+                  <span
+                    class="badge-hot"
+                    th:if="${product.id != null && product.id % 3 == 0}"
+                    >HOT</span
+                  >
+                  <div class="shop-media">
+                    <img
+                      th:src="${product.image != null && !product.image.isBlank()} ? ${product.image} : 'https://via.placeholder.com/460x360?text=ShopPro'"
+                      alt="product image"
+                    />
+                    <div class="shop-actions">
+                      <button
+                        type="button"
+                        class="shop-action-btn"
+                        title="Add to wishlist"
+                      >
+                        <i class="far fa-heart"></i>
+                      </button>
+                      <form
+                        th:action="@{/cart/add}"
+                        method="post"
+                        style="display: inline"
+                      >
+                        <input
+                          type="hidden"
+                          name="productId"
+                          th:value="${product.id}"
+                        />
+                        <input type="hidden" name="quantity" value="1" />
+                        <input
+                          type="hidden"
+                          name="redirect"
+                          th:value="@{/shop}"
+                        />
+                        <button
+                          type="submit"
+                          class="shop-action-btn"
+                          title="Add to cart"
+                        >
+                          <i class="fas fa-cart-shopping"></i>
+                        </button>
+                      </form>
+                      <a
+                        th:href="@{/shop/products/{id}(id=${product.id})}"
+                        class="shop-action-btn"
+                        title="Quick view"
+                      >
+                        <i class="far fa-eye"></i>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="shop-card-body">
+                    <div class="rating">
+                      <i class="fas fa-star"></i><i class="fas fa-star"></i
+                      ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                      ><i class="far fa-star"></i>
+                    </div>
+                    <div class="product-title" th:text="${product.name}">
+                      Product name
+                    </div>
+                    <div
+                      class="shop-price"
+                      th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' đ'"
+                    >
+                      0 đ
+                    </div>
+                    <a
+                      th:href="@{/shop/products/{id}(id=${product.id})}"
+                      class="btn btn-sm btn-outline-primary mt-auto w-100"
+                      >View Details</a
+                    >
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div
+              class="alert alert-light border"
+              th:if="${products == null || products.isEmpty()}"
+            >
+              Khong tim thay san pham phu hop voi bo loc hien tai.
+            </div>
+
+            <nav class="mt-3" th:if="${totalPages > 1}">
+              <ul class="pagination pagination-sm justify-content-end mb-0">
+                <li
+                  class="page-item"
+                  th:classappend="${!hasPrevious} ? 'disabled' : ''"
+                >
+                  <a
+                    class="page-link"
+                    th:href="@{/shop(page=${currentPage - 1},size=${pageSize},keyword=${keyword},categoryId=${selectedCategoryId},sort=${sort},minPrice=${minPrice},maxPrice=${maxPrice})}"
+                    >Prev</a
+                  >
+                </li>
+                <li
+                  class="page-item"
+                  th:each="pageNo : ${pageNumbers}"
+                  th:classappend="${pageNo == currentPage} ? 'active' : ''"
+                >
+                  <a
+                    class="page-link"
+                    th:href="@{/shop(page=${pageNo},size=${pageSize},keyword=${keyword},categoryId=${selectedCategoryId},sort=${sort},minPrice=${minPrice},maxPrice=${maxPrice})}"
+                    th:text="${pageNo}"
+                    >1</a
+                  >
+                </li>
+                <li
+                  class="page-item"
+                  th:classappend="${!hasNext} ? 'disabled' : ''"
+                >
+                  <a
+                    class="page-link"
+                    th:href="@{/shop(page=${currentPage + 1},size=${pageSize},keyword=${keyword},categoryId=${selectedCategoryId},sort=${sort},minPrice=${minPrice},maxPrice=${maxPrice})}"
+                    >Next</a
+                  >
+                </li>
+              </ul>
+            </nav>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var minRange = document.getElementById("min-range");
+        var maxRange = document.getElementById("max-range");
+        var minInput = document.getElementById("input-min-price");
+        var maxInput = document.getElementById("input-max-price");
+        var trackActive = document.getElementById("price-track-active");
+        var presets = document.querySelectorAll('input[name="pricePreset"]');
+
+        if (!minRange || !maxRange || !minInput || !maxInput || !trackActive) {
+          return;
+        }
+
+        var floor = Number(minRange.min || 0);
+        var ceil = Number(maxRange.max || 0);
+
+        function clamp(value, min, max) {
+          return Math.min(Math.max(value, min), max);
+        }
+
+        function updateTrack() {
+          var minValue = Number(minRange.value);
+          var maxValue = Number(maxRange.value);
+          var range = Math.max(1, ceil - floor);
+          var thumbHalf = 9;
+          var usableWidth = Math.max(1, minRange.offsetWidth);
+          var leftPx = thumbHalf + ((minValue - floor) / range) * usableWidth;
+          var rightPx = thumbHalf + ((maxValue - floor) / range) * usableWidth;
+          trackActive.style.left = leftPx + "px";
+          trackActive.style.width = Math.max(0, rightPx - leftPx) + "px";
+        }
+
+        function syncFromRange() {
+          var minValue = Number(minRange.value);
+          var maxValue = Number(maxRange.value);
+          if (minValue > maxValue) {
+            var tmp = minValue;
+            minValue = maxValue;
+            maxValue = tmp;
+          }
+          minRange.value = String(minValue);
+          maxRange.value = String(maxValue);
+          minInput.value = String(minValue);
+          maxInput.value = String(maxValue);
+          updateTrack();
+        }
+
+        function syncFromInput() {
+          var minValue = clamp(Number(minInput.value || floor), floor, ceil);
+          var maxValue = clamp(Number(maxInput.value || ceil), floor, ceil);
+          if (minValue > maxValue) {
+            var temp = minValue;
+            minValue = maxValue;
+            maxValue = temp;
+          }
+          minInput.value = String(minValue);
+          maxInput.value = String(maxValue);
+          minRange.value = String(minValue);
+          maxRange.value = String(maxValue);
+          updateTrack();
+        }
+
+        minRange.addEventListener("input", syncFromRange);
+        maxRange.addEventListener("input", syncFromRange);
+        minInput.addEventListener("change", syncFromInput);
+        maxInput.addEventListener("change", syncFromInput);
+
+        presets.forEach(function (preset) {
+          preset.addEventListener("change", function () {
+            if (!preset.checked) {
+              return;
+            }
+            var presetMin = preset.dataset.min;
+            var presetMax = preset.dataset.max;
+            minInput.value = presetMin === "" ? String(floor) : presetMin;
+            maxInput.value = presetMax === "" ? String(ceil) : presetMax;
+            syncFromInput();
+          });
+        });
+
+        window.addEventListener("resize", updateTrack);
+        syncFromInput();
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
